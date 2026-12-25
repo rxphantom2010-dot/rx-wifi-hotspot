@@ -4,99 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>RX WiFi Hotspot — Admin Demo</title>
+<title>RX WiFi Hotspot — Admin</title>
 <style>
-:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#294765;--text:#f4f8ff;--muted:#a9bad0;--cyan:#39d6d0;--blue:#2879f5}
+:root{color-scheme:dark;--line:#294765;--text:#f4f8ff;--muted:#a9bad0;--cyan:#39d6d0;--blue:#2879f5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#15385a 0,#071426 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
 header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}
 main{width:min(1050px,92%);margin:25px auto 50px}.warning{border:1px solid #8a6b27;background:#392d12;color:#ffe5a3;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.6;margin-bottom:22px}
-h1{font-size:25px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px;margin:20px 0}.card,.section{background:linear-gradient(150deg,#142d49,#0d1d31);border:1px solid var(--line);border-radius:15px;padding:17px}.stat-label{color:var(--muted);font-size:13px}.stat{font-size:27px;font-weight:850;margin-top:8px}
-.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}
+h1{font-size:25px;margin:0 0 6px}.muted{color:var(--muted);font-size:13px}.section{background:linear-gradient(150deg,#142d49,#0d1d31);border:1px solid var(--line);border-radius:15px;padding:17px;margin-top:16px}.section h2{font-size:18px;margin:0 0 12px}
+input{width:100%;min-width:0;background:#07182a;color:#fff;border:1px solid #365574;border-radius:8px;padding:11px;font:inherit;margin:5px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-input{width:100%;min-width:0;background:#07182a;color:#fff;border:1px solid #365574;border-radius:8px;padding:10px;font:inherit}td:nth-child(2) input,td:nth-child(3) input{max-width:110px}
-button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;margin:4px 5px 4px 0;background:var(--blue);color:white}button.secondary{background:#294765}button.danger{background:#71343d}button:active{transform:scale(.98)}
-.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:12px}.message{min-height:22px;color:var(--cyan);font-size:13px;margin-top:8px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed #35516f;border-radius:10px;font-size:13px}
+td:nth-child(2) input,td:nth-child(3) input{max-width:110px}
+button{border:0;border-radius:9px;padding:10px 13px;font-weight:700;cursor:pointer;margin:4px 5px 4px 0;background:var(--blue);color:white}button.secondary{background:#294765}button.danger{background:#71343d}
+.actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:14px}.message{min-height:22px;color:var(--cyan);font-size:13px;margin-top:8px}.note{font-size:12px;line-height:1.6;color:var(--muted);margin-top:12px}
 footer{text-align:center;color:#7188a5;font-size:12px;padding:20px}
 @media(max-width:560px){table{font-size:12px}th,td{padding:8px 4px}button{padding:9px 10px;font-size:12px}input{padding:9px 6px;font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="brand">RX <span>WIFI</span> HOTSPOT <span class="muted">/ ADMIN DEMO</span></div><a href="/">← গ্রাহক পোর্টাল</a></header>
+<header><div class="brand">RX <span>WIFI</span> HOTSPOT <span class="muted">/ ADMIN</span></div><a href="/">← গ্রাহক পোর্টাল</a></header>
 <main>
-<div class="warning"><b>সতর্কতা — এটি শুধু ব্রাউজার-ভিত্তিক ডেমো।</b> এখানে প্যাকেজ যোগ, সম্পাদনা ও মুছে ফেলা যাবে; Save করলে শুধু এই ফোনের এই ব্রাউজারে সংরক্ষিত হবে। গ্রাহক পোর্টাল, অন্য ডিভাইস, বাস্তব পেমেন্ট বা রাউটারে কোনো পরিবর্তন হবে না। বাস্তব ব্যবহারের আগে অভিভাবক ও ISP-এর অনুমতি, নিরাপদ সার্ভার লগইন এবং ডেটাবেস প্রয়োজন। এখানে কোনো পাসওয়ার্ড বা পেমেন্ট তথ্য দেবেন না।</div>
-<h1>অ্যাডমিন ড্যাশবোর্ড</h1><p class="muted">RX WiFi Hotspot — পরীক্ষামূলক নিয়ন্ত্রণ</p>
-<section class="stats">
-<div class="card"><div class="stat-label">মোট গ্রাহক</div><div class="stat">০</div><div class="muted">ডেমো — সংযুক্ত নয়</div></div>
-<div class="card"><div class="stat-label">সক্রিয় প্যাকেজ</div><div class="stat" id="packageCount">৪</div><div class="muted">এই ডেমো তালিকা</div></div>
-<div class="card"><div class="stat-label">পেমেন্ট অনুরোধ</div><div class="stat">০</div><div class="muted">পেমেন্ট সিস্টেম নেই</div></div>
-<div class="card"><div class="stat-label">মোট আয়</div><div class="stat">৳০</div><div class="muted">বাস্তব লেনদেন নেই</div></div>
+<div class="warning"><b>পরীক্ষামূলক সার্ভার অ্যাডমিন:</b> প্যাকেজ পরিবর্তন এখন সার্ভারের সঙ্গে শেয়ার হবে। তবে ডেটা মেমোরিতে থাকে—Render সার্ভার রিস্টার্ট বা নতুন ডিপ্লয় হলে ডিফল্ট তালিকায় ফিরে যাবে। এটি স্থায়ী ডেটাবেস নয় এবং রাউটার, পেমেন্ট বা ইন্টারনেট নিয়ন্ত্রণ করে না।</div>
+<h1>অ্যাডমিন ড্যাশবোর্ড</h1><p class="muted">প্যাকেজ তালিকা পরিচালনা</p>
+<section class="section">
+<h2>অ্যাডমিন কী</h2>
+<p class="muted">Render-এর Environment-এ ADMIN_KEY সেট না করা পর্যন্ত Save কাজ করবে না। কীটি কাউকে দেখাবেন না এবং এখানে কোনো পেমেন্ট/গ্রাহকের গোপন তথ্য দেবেন না।</p>
+<label for="adminKey">Admin key</label><input id="adminKey" type="password" autocomplete="off" placeholder="Render Environment-এ সেট করা Admin key">
+<div class="actions"><button id="loadBtn" type="button">সার্ভার থেকে লোড</button></div>
+<div id="message" class="message" role="status"></div>
 </section>
-<section class="section"><h2>প্যাকেজ পরিচালনা</h2>
-<p class="muted">নিচের নাম, মেয়াদ ও মূল্য পরিবর্তন করুন। চাইলে নতুন প্যাকেজ যোগ বা কোনো সারি মুছে ফেলুন।</p>
-<div style="overflow-x:auto"><table><thead><tr><th>প্যাকেজের নাম</th><th>মেয়াদ (দিন)</th><th>মূল্য (৳)</th><th>অ্যাকশন</th></tr></thead><tbody id="packageRows"></tbody></table></div>
+<section class="section">
+<h2>প্যাকেজ পরিচালনা</h2>
+<p class="muted">নাম, মেয়াদ ও মূল্য পরিবর্তন করুন। Save করলে গ্রাহক পোর্টালেও একই তালিকা দেখা যাবে।</p>
+<div style="overflow-x:auto"><table><thead><tr><th>প্যাকেজের নাম</th><th>মেয়াদ (দিন)</th><th>মূল্য (৳)</th><th>অ্যাকশন</th></tr></thead><tbody id="packageRows"><tr><td colspan="4">প্রথমে সার্ভার থেকে লোড করুন।</td></tr></tbody></table></div>
 <div class="actions">
 <button id="addBtn" type="button">＋ নতুন প্যাকেজ</button>
-<button id="saveBtn" type="button">Save / সংরক্ষণ</button>
-<button id="resetBtn" class="secondary" type="button">Reset / আগের তালিকা</button>
+<button id="saveBtn" type="button">সার্ভারে Save</button>
 </div>
-<div id="message" class="message" role="status"></div>
-<p class="note">Save-এর পরও তথ্য শুধু এই ব্রাউজারের local storage-এ থাকবে। ব্রাউজারের ডেটা মুছে ফেললে সংরক্ষিত ডেমো তালিকাও হারাতে পারে।</p>
+<p class="note">Admin key এই পেজে স্থায়ীভাবে সংরক্ষণ করা হয় না। কাজ শেষে পেজ বন্ধ করুন। সার্ভার API শুধু একই ওয়েবসাইটের HTTPS সংযোগে ব্যবহার করুন।</p>
 </section>
-<section class="section"><h2>সাম্প্রতিক গ্রাহক অনুরোধ</h2><div class="empty">এখনো কোনো বাস্তব গ্রাহক বা পেমেন্ট অনুরোধ সংরক্ষণ করা হয় না।</div></section>
 </main>
-<footer>© 2026 RX WiFi Hotspot • Demo only</footer>
+<footer>© 2026 RX WiFi Hotspot • Server API demo</footer>
 <script>
 (function(){
-const KEY='rxWifiDemoPackages';
-const defaults=[
-{name:'দৈনিক',days:1,price:10},
-{name:'সাপ্তাহিক',days:7,price:50},
-{name:'১৫ দিনের',days:15,price:70},
-{name:'মাসিক',days:30,price:100}
-];
-let packages=load();
-const rows=document.getElementById('packageRows');
-const message=document.getElementById('message');
-function load(){
- try{const saved=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(saved))return saved.filter(p=>p&&typeof p.name==='string').map(p=>({name:p.name,days:Number(p.days)||1,price:Number(p.price)||0}));}catch(e){}
- return defaults.map(p=>({...p}));
-}
-function el(tag,cls){const node=document.createElement(tag);if(cls)node.className=cls;return node;}
+let packages = [];
+const rows = document.getElementById("packageRows");
+const message = document.getElementById("message");
+const keyInput = document.getElementById("adminKey");
+function show(text){message.textContent=text;}
 function render(){
  rows.replaceChildren();
  packages.forEach((p,i)=>{
-  const tr=el('tr');
-  const nameCell=el('td'),daysCell=el('td'),priceCell=el('td'),actionCell=el('td');
-  const name=el('input'),days=el('input'),price=el('input');
-  name.type='text';name.maxLength=28;name.placeholder='প্যাকেজের নাম';name.value=p.name;
-  days.type='number';days.min='1';days.max='3650';days.inputMode='numeric';days.value=p.days;
-  price.type='number';price.min='0';price.max='100000';price.inputMode='numeric';price.value=p.price;
-  name.addEventListener('input',()=>p.name=name.value);
-  days.addEventListener('input',()=>p.days=days.value);
-  price.addEventListener('input',()=>p.price=price.value);
-  const del=el('button','danger');del.type='button';del.textContent='মুছুন';del.addEventListener('click',()=>{packages.splice(i,1);render();message.textContent='সারি সরানো হয়েছে — স্থায়ী করতে Save চাপুন।';});
+  const tr=document.createElement("tr");
+  const nameCell=document.createElement("td"),daysCell=document.createElement("td"),priceCell=document.createElement("td"),actionCell=document.createElement("td");
+  const name=document.createElement("input"),days=document.createElement("input"),price=document.createElement("input");
+  name.type="text";name.maxLength=28;name.value=p.name;
+  days.type="number";days.min="1";days.max="3650";days.value=p.days;
+  price.type="number";price.min="0";price.max="100000";price.value=p.price;
+  name.addEventListener("input",()=>p.name=name.value);
+  days.addEventListener("input",()=>p.days=days.value);
+  price.addEventListener("input",()=>p.price=price.value);
+  const del=document.createElement("button");del.type="button";del.className="danger";del.textContent="মুছুন";
+  del.addEventListener("click",()=>{packages.splice(i,1);render();show("সারি সরানো হয়েছে। স্থায়ী করতে সার্ভারে Save চাপুন।");});
   nameCell.append(name);daysCell.append(days);priceCell.append(price);actionCell.append(del);tr.append(nameCell,daysCell,priceCell,actionCell);rows.append(tr);
  });
- document.getElementById('packageCount').textContent=packages.length;
 }
-document.getElementById('addBtn').addEventListener('click',()=>{
- packages.push({name:'নতুন প্যাকেজ',days:1,price:0});render();message.textContent='নতুন সারি যোগ হয়েছে।';
+async function load(){
+ try{
+  const response=await fetch("/api/packages",{cache:"no-store"});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"লোড ব্যর্থ");
+  packages=data.packages.map(p=>({...p}));
+  render();show("সার্ভারের প্যাকেজ লোড হয়েছে।");
+ }catch(error){show("লোড হয়নি: "+error.message);}
+}
+document.getElementById("loadBtn").addEventListener("click",load);
+document.getElementById("addBtn").addEventListener("click",()=>{
+ packages.push({name:"নতুন প্যাকেজ",days:1,price:0});render();show("নতুন প্যাকেজ যোগ হয়েছে।");
 });
-document.getElementById('saveBtn').addEventListener('click',()=>{
+document.getElementById("saveBtn").addEventListener("click",async()=>{
  const clean=packages.map(p=>({name:String(p.name).trim(),days:Number(p.days),price:Number(p.price)}));
- if(clean.some(p=>!p.name||!Number.isInteger(p.days)||p.days<1||p.days>3650||!Number.isFinite(p.price)||p.price<0||p.price>100000)){
-  message.textContent='সমস্যা: নাম দিন, মেয়াদ ১–৩৬৫০ দিন এবং মূল্য ০–১০০০০০-এর মধ্যে দিন।';return;
+ if(!clean.length||clean.length>20||clean.some(p=>!p.name||p.name.length>28||!Number.isInteger(p.days)||p.days<1||p.days>3650||!Number.isFinite(p.price)||p.price<0||p.price>100000)){
+  show("সর্বোচ্চ ২০টি প্যাকেজ দিন। নাম, ১–৩৬৫০ দিনের মেয়াদ ও ০–১০০০০০ মূল্য সঠিকভাবে লিখুন।");return;
  }
- packages=clean;
- try{localStorage.setItem(KEY,JSON.stringify(packages));render();message.textContent='এই ব্রাউজারে ডেমো প্যাকেজ সংরক্ষিত হয়েছে।';}
- catch(e){message.textContent='সংরক্ষণ করা যায়নি। ব্রাউজারের storage অনুমতি পরীক্ষা করুন।';}
+ const key=keyInput.value;
+ if(!key){show("আগে Render থেকে পাওয়া Admin key লিখুন।");return;}
+ try{
+  const response=await fetch("/api/packages",{method:"PUT",headers:{"Content-Type":"application/json","x-admin-key":key},body:JSON.stringify({packages:clean})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||"Save ব্যর্থ");
+  packages=data.packages;render();show("সফল! সার্ভারে প্যাকেজ আপডেট হয়েছে। গ্রাহক পোর্টাল রিফ্রেশ করে দেখুন।");
+ }catch(error){show("Save হয়নি: "+error.message);}
 });
-document.getElementById('resetBtn').addEventListener('click',()=>{
- packages=defaults.map(p=>({...p}));
- try{localStorage.removeItem(KEY);}catch(e){}
- render();message.textContent='ডিফল্ট ডেমো তালিকা ফিরিয়ে আনা হয়েছে।';
-});
-render();
 })();
 </script>
 </body>
