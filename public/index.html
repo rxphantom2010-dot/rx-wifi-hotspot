@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>RX WiFi Hotspot</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#10243b;--line:#203b58;--text:#f4f8ff;--muted:#a9bad0;--cyan:#39d6d0;--blue:#2879f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#15385a 0,#071426 48%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+header{padding:22px 18px;text-align:center;border-bottom:1px solid var(--line)}.logo{font-weight:900;letter-spacing:2px;font-size:25px}.logo span{color:var(--cyan)}header p{color:var(--muted);margin:6px 0 0;font-size:13px}
+main{width:min(920px,92%);margin:28px auto 50px}.notice{border:1px solid #8a6b27;background:#392d12;color:#ffe5a3;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 8px} .sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.card{background:linear-gradient(150deg,#142d49,#0d1d31);border:1px solid var(--line);border-radius:16px;padding:18px}.days{color:var(--cyan);font-size:13px;font-weight:700}.price{font-size:30px;font-weight:850;margin:8px 0}.price small{font-size:13px;color:var(--muted);font-weight:500}.card p{color:var(--muted);font-size:13px;min-height:20px}
+button{border:0;border-radius:10px;padding:12px 15px;background:linear-gradient(90deg,var(--blue),#18a6c5);color:white;font-weight:750;width:100%;font-size:14px;cursor:pointer}.card button{margin-top:8px}
+.panel{margin-top:22px;background:#0d1d31;border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2{font-size:18px;margin:0 0 10px}.panel p,.panel li{color:var(--muted);font-size:13px;line-height:1.6}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#071426;color:white;margin:8px 0 12px;font-size:15px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.secondary{background:#203b58}.result{margin-top:12px;color:var(--cyan);font-size:13px;min-height:20px}
+footer{text-align:center;color:#7188a5;font-size:12px;padding:20px}
+@media(max-width:430px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">RX <span>WIFI</span> HOTSPOT</div><p>Simple • Secure • Connected</p></header>
+<main>
+<div class="notice"><b>ডেমো সংস্করণ:</b> এটি শুধু ওয়েবসাইটের প্রাথমিক নমুনা। এখনো রাউটারের সঙ্গে সংযুক্ত নয়, পেমেন্ট গ্রহণ বা যাচাই করে না এবং ইন্টারনেট চালু/বন্ধ করতে পারে না।</div>
+<h1>ইন্টারনেট প্যাকেজ</h1><p class="sub">আপনার প্রয়োজন অনুযায়ী একটি প্যাকেজ বেছে নিন।</p>
+<section class="grid" aria-label="ইন্টারনেট প্যাকেজ">
+<article class="card"><div class="days">১ দিনের প্যাকেজ</div><div class="price">৳১০</div><p>স্বল্প সময়ের ব্যবহারের জন্য</p><button onclick="choosePlan('১ দিন','১০')">প্যাকেজ বেছে নিন</button></article>
+<article class="card"><div class="days">৭ দিনের প্যাকেজ</div><div class="price">৳৫০</div><p>সাপ্তাহিক সংযোগ</p><button onclick="choosePlan('৭ দিন','৫০')">প্যাকেজ বেছে নিন</button></article>
+<article class="card"><div class="days">১৫ দিনের প্যাকেজ</div><div class="price">৳৭০</div><p>দুই সপ্তাহের বেশি ব্যবহার</p><button onclick="choosePlan('১৫ দিন','৭০')">প্যাকেজ বেছে নিন</button></article>
+<article class="card"><div class="days">৩০ দিনের প্যাকেজ</div><div class="price">৳১০০</div><p>মাসিক সংযোগ</p><button onclick="choosePlan('৩০ দিন','১০০')">প্যাকেজ বেছে নিন</button></article>
+</section>
+<section class="panel">
+<h2>প্যাকেজ নির্বাচন</h2><p id="selected">এখনো কোনো প্যাকেজ নির্বাচন করা হয়নি।</p>
+<label for="phone">মোবাইল নম্বর (ডেমো)</label><input id="phone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+<div class="actions"><button onclick="demoRequest()">ডেমো অনুরোধ</button><button class="secondary" onclick="resetForm()">রিসেট</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>কীভাবে সংযোগ চালু হবে?</h2><p>বাস্তব সেবা চালুর আগে অনুমোদিত Hotspot Gateway, ISP-এর অনুমতি, নিরাপদ অ্যাডমিন লগইন এবং অনুমোদিত bKash/Nagad পেমেন্ট ইন্টিগ্রেশন প্রয়োজন। এগুলো যুক্ত না হওয়া পর্যন্ত এখানে কোনো টাকা পাঠাবেন না।</p></section>
+</main>
+<footer>© 2026 RX WiFi Hotspot • Demo build</footer>
+<script>
+let selectedPlan = null;
+function choosePlan(days, price) {
+  selectedPlan = {days, price};
+  document.getElementById("selected").textContent = days + " প্যাকেজ — ৳" + price + " নির্বাচন করা হয়েছে।";
+  document.getElementById("result").textContent = "";
+}
+function demoRequest() {
+  const phone = document.getElementById("phone").value.trim();
+  if (!selectedPlan) {
+    document.getElementById("result").textContent = "আগে একটি প্যাকেজ নির্বাচন করুন।";
+    return;
+  }
+  if (!/^01[3-9][0-9]{8}$/.test(phone)) {
+    document.getElementById("result").textContent = "একটি সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন।";
+    return;
+  }
+  document.getElementById("result").textContent = "ডেমো সফল: " + selectedPlan.days + " / ৳" + selectedPlan.price + "। কোনো পেমেন্ট বা ইন্টারনেট চালু হয়নি।";
+}
+function resetForm() {
+  selectedPlan = null;
+  document.getElementById("phone").value = "";
+  document.getElementById("selected").textContent = "এখনো কোনো প্যাকেজ নির্বাচন করা হয়নি।";
+  document.getElementById("result").textContent = "";
+}
+</script>
+</body>
+</html>
