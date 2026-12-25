@@ -2,6 +2,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const admin = require("firebase-admin");
 
 const root = path.join(__dirname, "public");
 const types = {
@@ -14,7 +15,6 @@ const types = {
   ".svg": "image/svg+xml"
 };
 
-// Shared in-memory demo data. It resets when the service restarts or redeploys.
 const defaultPackages = [
   { name: "দৈনিক", days: 1, price: 10 },
   { name: "সাপ্তাহিক", days: 7, price: 50 },
@@ -22,6 +22,38 @@ const defaultPackages = [
   { name: "মাসিক", days: 30, price: 100 }
 ];
 let packages = defaultPackages.map(item => ({ ...item }));
+let db = null;
+let firestoreSetupError = null;
+
+const firestoreInit = (async () => {
+  const rawCredentials = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+  if (!rawCredentials) return;
+  try {
+    const serviceAccount = JSON.parse(rawCredentials);
+    if (!serviceAccount.project_id || !serviceAccount.private_key || !serviceAccount.client_email) {
+      throw new Error("Service account JSON is missing required fields");
+    }
+    if (!admin.apps.length) {
+      admin.initializeApp({ credential: admin.credential.cert(serviceAccount) });
+    }
+    db = admin.firestore();
+    const docRef = db.collection("rxWifiConfig").doc("packages");
+    const snapshot = await docRef.get();
+    if (snapshot.exists && validPackages(snapshot.data().packages)) {
+      packages = snapshot.data().packages.map(item => ({
+        name: item.name.trim(),
+        days: Number(item.days),
+        price: Number(item.price)
+      }));
+    } else {
+      await docRef.set({ packages, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
+    }
+    console.log("Firestore package storage is ready.");
+  } catch (error) {
+    firestoreSetupError = error;
+    console.error("Firestore setup failed:", error.message);
+  }
+})();
 
 function sendJson(res, status, data) {
   res.writeHead(status, {
@@ -77,14 +109,36 @@ function adminAuthorized(req) {
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 
+async function storageStatus() {
+  await firestoreInit;
+  if (process.env.FIREBASE_SERVICE_ACCOUNT_JSON && firestoreSetupError) {
+    return { error: "Persistent storage is not ready. Check Firebase configuration." };
+  }
+  return { mode: db ? "firestore" : "temporary-memory-demo" };
+}
+
 const server = http.createServer(async (req, res) => {
   const pathname = (req.url || "/").split("?")[0];
 
-  if (pathname === "/api/packages" && req.method === "GET") {
-    return sendJson(res, 200, { packages, mode: "temporary-memory-demo" });
-  }
+  if (pathname === "/api/packages" && (req.method === "GET" || req.method === "PUT")) {
+    const storage = await storageStatus();
+    if (storage.error) return sendJson(res, 503, { error: storage.error });
 
-  if (pathname === "/api/packages" && req.method === "PUT") {
+    if (req.method === "GET") {
+      try {
+        if (db) {
+          const snapshot = await db.collection("rxWifiConfig").doc("packages").get();
+          if (snapshot.exists && validPackages(snapshot.data().packages)) {
+            packages = snapshot.data().packages;
+          }
+        }
+        return sendJson(res, 200, { packages, mode: storage.mode });
+      } catch (error) {
+        console.error("Package read failed:", error.message);
+        return sendJson(res, 503, { error: "Could not read packages from storage." });
+      }
+    }
+
     if (!adminAuthorized(req)) {
       return sendJson(res, process.env.ADMIN_KEY ? 401 : 503, {
         error: process.env.ADMIN_KEY ? "Unauthorized" : "Admin key is not configured"
@@ -95,14 +149,22 @@ const server = http.createServer(async (req, res) => {
       if (!validPackages(body.packages)) {
         return sendJson(res, 400, { error: "Invalid package list" });
       }
-      packages = body.packages.map(item => ({
+      const updated = body.packages.map(item => ({
         name: item.name.trim(),
         days: Number(item.days),
         price: Number(item.price)
       }));
-      return sendJson(res, 200, { ok: true, packages });
+      if (db) {
+        await db.collection("rxWifiConfig").doc("packages").set({
+          packages: updated,
+          updatedAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      }
+      packages = updated;
+      return sendJson(res, 200, { ok: true, packages, mode: storage.mode });
     } catch (error) {
-      return sendJson(res, 400, { error: error.message || "Invalid request" });
+      console.error("Package save failed:", error.message);
+      return sendJson(res, 503, { error: "Could not save packages. Please try again." });
     }
   }
 
@@ -136,5 +198,5 @@ const server = http.createServer(async (req, res) => {
 
 const port = process.env.PORT || 3000;
 server.listen(port, "0.0.0.0", () => {
-  console.log("RX WiFi Hotspot demo running on port " + port);
+  console.log("RX WiFi Hotspot server running on port " + port);
 });
